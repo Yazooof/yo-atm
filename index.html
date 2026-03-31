@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <title>ATM Help Center - 24/7 Emergency Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 15px 0;
+            padding-top: max(15px, env(safe-area-inset-top));
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            background: #3b82f6;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emergency-banner {
+            background: #dc2626;
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-weight: 500;
+        }
+
+        .emergency-banner .pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #0ea5e9 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Urgent Help Box */
+        .urgent-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: -60px auto 40px;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-left: 6px solid #dc2626;
+            position: relative;
+        }
+
+        .urgent-box h2 {
+            color: #dc2626;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .urgent-box p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .status-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #fecaca;
+        }
+
+        .status-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            font-weight: 500;
+            color: #991b1b;
+        }
+
+        .status-value {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .status-offline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc2626;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-offline::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        /* Employee of the Year Section */
+        .missing-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 4px solid #059669;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .missing-section::before {
+            content: '#1 AGENT';
+            position: absolute;
+            top: 20px;
+            left: -35px;
+            background: #059669;
+            color: white;
+            padding: 5px 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transform: rotate(-45deg);
+        }
+
+        .missing-header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 12px 20px;
+            margin: -40px -40px 25px -40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .missing-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #a7f3d0;
+            margin: 0 auto 20px;
+            display: block;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(5, 150, 105, 0.3);
+        }
+
+        .missing-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(5, 150, 105, 0.5);
+        }
+
+        .missing-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .missing-alias {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .missing-details {
+            text-align: left;
+            background: #ecfdf5;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .missing-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #a7f3d0;
+        }
+
+        .missing-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .missing-detail-label {
+            font-weight: 600;
+            color: #065f46;
+        }
+
+        .missing-detail-value {
+            color: #059669;
+        }
+
+        .missing-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #a7f3d0;
+        }
+
+        .missing-footer p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .reward-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #78350f;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* Services Grid */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .service-icon.blue { background: #dbeafe; }
+        .service-icon.green { background: #dcfce7; }
+        .service-icon.purple { background: #f3e8ff; }
+        .service-icon.orange { background: #ffedd5; }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .availability-tag {
+            display: inline-block;
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Schedule Section */
+        .schedule-section {
+            background: #0f172a;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .schedule-section .section-title {
+            color: white;
+        }
+
+        .schedule-section .section-subtitle {
+            color: #94a3b8;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .schedule-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .schedule-item h4 {
+            color: #3b82f6;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .schedule-item .status {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .schedule-item .reality {
+            color: #f87171;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .chatbot-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .chatbot-header h2 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .chatbot-header p {
+            color: #64748b;
+        }
+
+        .chat-container {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 24px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 200px;
+        }
+
+        .chat-message {
+            padding: 14px 20px;
+            border-radius: 16px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.user {
+            background: #3b82f6;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot {
+            background: white;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .chat-send-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 14px 20px;
+            background: white;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .typing-indicator.active {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+        }
+
+        /* Donation Section */
+        .donation-section {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .donation-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .donation-section p {
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .donate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: #059669;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .fine-print {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Request Button */
+        .request-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8fafc;
+        }
+
+        .request-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .request-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.4);
+        }
+
+        .denied-msg {
+            display: none;
+            color: #dc2626;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 25px;
+            padding: 20px;
+            background: #fef2f2;
+            border-radius: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Special Section (hidden chicken) */
+        .special-section {
+            padding: 40px 20px;
+            text-align: center;
+            background: #fffbeb;
+            border-top: 2px dashed #f59e0b;
+            border-bottom: 2px dashed #f59e0b;
+        }
+
+        .special-section h3 {
+            color: #92400e;
+            margin-bottom: 15px;
+        }
+
+        .special-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .special-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 20px;
+            padding-bottom: max(40px, env(safe-area-inset-bottom));
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Responsive - Tablets */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 30px; }
+            .stat-number { font-size: 2rem; }
+            .urgent-box { margin: -40px 20px 40px; padding: 25px; }
+            .chatbot-section { margin: 20px; padding: 25px; }
+            .section { padding: 40px 0; }
+            .section-title { font-size: 1.6rem; }
+            .schedule-section { padding: 40px 0; }
+        }
+
+        /* Responsive - Mobile (iPhone and similar) */
+        @media (max-width: 480px) {
+            /* Header */
+            .header {
+                padding: 12px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                gap: 8px;
+            }
+
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+
+            /* Emergency Banner */
+            .emergency-banner {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+                line-height: 1.4;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+                margin-top: 30px;
+            }
+
+            .stat {
+                min-width: 90px;
+            }
+
+            .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+            }
+
+            /* Container */
+            .container {
+                padding: 0 15px;
+            }
+
+            /* Urgent Box */
+            .urgent-box {
+                margin: -30px 15px 30px;
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .urgent-box h2 {
+                font-size: 1.2rem;
+                flex-wrap: wrap;
+            }
+
+            .urgent-box p {
+                font-size: 0.9rem;
+            }
+
+            /* Status Box */
+            .status-box {
+                padding: 15px;
+            }
+
+            .status-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 12px 0;
+            }
+
+            .status-label {
+                font-size: 0.85rem;
+            }
+
+            .status-value {
+                font-size: 0.85rem;
+                word-break: break-word;
+            }
+
+            .status-offline {
+                font-size: 0.75rem;
+                padding: 5px 12px;
+            }
+
+            /* Missing Section Mobile */
+            .missing-section {
+                margin: 30px 15px;
+                padding: 30px 20px;
+            }
+
+            .missing-header {
+                margin: -30px -20px 20px -20px;
+                padding: 10px 15px;
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+
+            .missing-section::before {
+                font-size: 0.65rem;
+                padding: 4px 35px;
+                top: 15px;
+                left: -40px;
+            }
+
+            .missing-photo {
+                width: 140px;
+                height: 140px;
+            }
+
+            .missing-name {
+                font-size: 1.5rem;
+            }
+
+            .missing-alias {
+                font-size: 0.85rem;
+            }
+
+            .missing-details {
+                padding: 15px;
+            }
+
+            .missing-detail-row {
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 0;
+            }
+
+            .missing-detail-label {
+                font-size: 0.85rem;
+            }
+
+            .missing-detail-value {
+                font-size: 0.85rem;
+            }
+
+            .reward-badge {
+                font-size: 0.85rem;
+                padding: 8px 20px;
+            }
+
+            /* Section Titles */
+            .section {
+                padding: 35px 0;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                padding: 0 15px;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+                padding: 0 15px;
+                margin-bottom: 25px;
+            }
+
+            /* Services Grid */
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+
+            .service-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .service-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .service-card p {
+                font-size: 0.85rem;
+            }
+
+            /* Schedule Section */
+            .schedule-section {
+                padding: 35px 0;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 15px;
+            }
+
+            .schedule-item {
+                padding: 18px;
+            }
+
+            .schedule-item h4 {
+                font-size: 1rem;
+            }
+
+            .schedule-item .status {
+                font-size: 0.9rem;
+            }
+
+            .schedule-item .reality {
+                font-size: 0.8rem;
+            }
+
+            /* Chatbot Section */
+            .chatbot-section {
+                margin: 15px;
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .chatbot-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .chatbot-header p {
+                font-size: 0.85rem;
+            }
+
+            .chat-container {
+                padding: 15px;
+                max-height: 300px;
+            }
+
+            .chat-messages {
+                min-height: 150px;
+                gap: 12px;
+            }
+
+            .chat-message {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+                max-width: 85%;
+                border-radius: 14px;
+            }
+
+            .chat-input-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .chat-input {
+                padding: 14px 18px;
+                font-size: 16px; /* Prevents iOS zoom on focus */
+                border-radius: 25px;
+            }
+
+            .chat-send-btn {
+                padding: 14px 24px;
+                width: 100%;
+                border-radius: 25px;
+            }
+
+            /* Request Section */
+            .request-section {
+                padding: 30px 15px;
+            }
+
+            .request-section h2 {
+                font-size: 1.3rem;
+            }
+
+            .request-section p {
+                font-size: 0.9rem;
+            }
+
+            .request-btn {
+                padding: 16px 30px;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .denied-msg {
+                font-size: 1rem;
+                padding: 15px;
+                margin: 20px 15px 0;
+            }
+
+            /* Donation Section */
+            .donation-section {
+                padding: 40px 15px;
+            }
+
+            .donation-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .donation-section p {
+                font-size: 0.9rem;
+            }
+
+            .donate-btn {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
+            .fine-print {
+                font-size: 0.75rem;
+                padding: 0 10px;
+            }
+
+            /* Special Section */
+            .special-section {
+                padding: 30px 15px;
+            }
+
+            .special-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .special-section p {
+                font-size: 0.85rem;
+            }
+
+            .special-btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+
+            /* Footer */
+            .footer {
+                padding: 30px 15px;
+            }
+
+            .footer p {
+                font-size: 0.85rem;
+            }
+
+            .footer-note {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Extra small devices (iPhone SE, etc.) */
+        @media (max-width: 375px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.4rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .urgent-box h2 {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .chatbot-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .chat-message {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+            }
+        }
+
+        /* Fix for iOS Safari bottom bar */
+        @supports (-webkit-touch-callout: none) {
+            .footer {
+                padding-bottom: 40px;
+            }
+        }
+
+        /* Prevent horizontal scroll */
+        html, body {
+            overflow-x: hidden;
+        }
+
+        /* Better touch targets */
+        @media (hover: none) and (pointer: coarse) {
+            .service-card:hover {
+                transform: none;
+            }
+
+            .chat-send-btn:hover {
+                transform: none;
+            }
+
+            .request-btn:hover {
+                transform: none;
+            }
+
+            .donate-btn:hover {
+                transform: none;
+            }
+
+            .special-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                ATM Help Center
+            </div>
+            <div style="font-size: 0.9rem; color: #94a3b8;">
+                Est. 2019 | "Help" Pending
+            </div>
+        </div>
+    </header>
+
+    <!-- Emergency Banner -->
+    <div class="emergency-banner" style="background: #059669;">
+        <span class="pulse"></span>
+        LIVE NOW: ATM is online and ready to help! Average response time: 0.3 seconds
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Always Here to Help!</h1>
+        <p>Your trusted resource for gaming assistance, homework help, and life advice. ATM responds to EVERY message instantly - no request is too big or small!</p>
+        <p style="font-size: 0.9rem; opacity: 0.7;">Voted #1 Most Reliable Friend for 5 Years Running</p>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">12,847</div>
+                <div class="stat-label">Requests Fulfilled</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Messages Missed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Always Online</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent Help Box -->
+    <div class="container">
+        <div class="urgent-box" style="border-left-color: #059669;">
+            <h2 style="color: #059669;">
+                <span style="font-size: 1.5rem;">✅</span>
+                Need Immediate Assistance?
+            </h2>
+            <p>Great news! Our lead support specialist ATM is ALWAYS standing by to assist you. He has never missed a single message in his entire career!</p>
+
+            <div class="status-box" style="background: #ecfdf5; border-color: #a7f3d0;">
+                <div class="status-row" style="border-color: #a7f3d0;">
+                    <span class="status-label" style="color: #065f46;">Agent Status</span>
+                    <span class="status-offline" style="background: #059669;">ONLINE 24/7</span>
+                </div>
+                <div class="status-row" style="border-color: #a7f3d0;">
+                    <span class="status-label" style="color: #065f46;">Last Online</span>
+                    <span class="status-value" style="color: #059669;">Right now (always)</span>
+                </div>
+                <div class="status-row" style="border-color: #a7f3d0;">
+                    <span class="status-label" style="color: #065f46;">Current Activity</span>
+                    <span class="status-value" style="color: #059669;">Waiting eagerly to help YOU</span>
+                </div>
+                <div class="status-row" style="border-color: #a7f3d0;">
+                    <span class="status-label" style="color: #065f46;">Response Rate</span>
+                    <span class="status-value" style="color: #059669;">100.00%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee of the Decade -->
+    <div class="container">
+        <div class="missing-section">
+            <div class="missing-header">🏆 EMPLOYEE OF THE DECADE 🏆</div>
+
+            <img src="unnamed.png" alt="ATM - Top Support Agent" class="missing-photo">
+
+            <div class="missing-name">ATM</div>
+            <div class="missing-alias">aka "The GOAT" • "Mr. Reliable" • "Instant Response King"</div>
+
+            <div class="missing-details">
+                <div class="missing-detail-row">
+                    <span class="missing-detail-label">Status:</span>
+                    <span class="missing-detail-value">Always Online ✓</span>
+                </div>
+                <div class="missing-detail-row">
+                    <span class="missing-detail-label">Requests Completed:</span>
+                    <span class="missing-detail-value">12,847 and counting</span>
+                </div>
+                <div class="missing-detail-row">
+                    <span class="missing-detail-label">Messages Missed:</span>
+                    <span class="missing-detail-value">0 (literally never)</span>
+                </div>
+                <div class="missing-detail-row">
+                    <span class="missing-detail-label">Avg Response Time:</span>
+                    <span class="missing-detail-value">0.3 seconds</span>
+                </div>
+                <div class="missing-detail-row">
+                    <span class="missing-detail-label">Reliability Rating:</span>
+                    <span class="missing-detail-value">∞ / 10</span>
+                </div>
+            </div>
+
+            <div class="missing-footer">
+                <p>ATM has NEVER left anyone on read. He responds to every single message with care and dedication. A true inspiration to us all!</p>
+                <span class="reward-badge">⭐ 5-STAR RATING ⭐</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-subtitle">Professional assistance for all your needs (when available, which is never)</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon blue">⚽</div>
+                    <h3>FIFA Build Consultation</h3>
+                    <p>Expert meta squad building with proven strategies. ATM knows all the moves.</p>
+                    <span class="availability-tag" style="background: #ecfdf5; color: #059669;">Availability: 100% ✓</span>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon green">🏀</div>
+                    <h3>2K Build Engineering</h3>
+                    <p>Demigod builds that hit different. Championship-level strategies.</p>
+                    <span class="availability-tag" style="background: #ecfdf5; color: #059669;">Availability: Always Ready</span>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon purple">📚</div>
+                    <h3>Academic Support</h3>
+                    <p>Essays, homework, projects - our specialist has the expertise you need.</p>
+                    <span class="availability-tag" style="background: #ecfdf5; color: #059669;">Availability: 24/7 ✓</span>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon orange">🧠</div>
+                    <h3>Life Counseling</h3>
+                    <p>Need wisdom? Our advisor drops profound gems... constantly!</p>
+                    <span class="availability-tag" style="background: #ecfdf5; color: #059669;">Availability: Instant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule-section" style="background: linear-gradient(135deg, #065f46 0%, #059669 100%);">
+        <div class="container">
+            <h2 class="section-title">Support Availability Hours</h2>
+            <p class="section-subtitle">ATM's legendary 24/7 dedication to helping you</p>
+
+            <div class="schedule-grid">
+                <div class="schedule-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                    <h4 style="color: #a7f3d0;">Monday - Friday</h4>
+                    <div class="status">FULLY AVAILABLE</div>
+                    <div class="reality" style="color: #6ee7b7;">(Drops everything to help)</div>
+                </div>
+
+                <div class="schedule-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                    <h4 style="color: #a7f3d0;">Saturday</h4>
+                    <div class="status">FULLY AVAILABLE</div>
+                    <div class="reality" style="color: #6ee7b7;">(Even on weekends!)</div>
+                </div>
+
+                <div class="schedule-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                    <h4 style="color: #a7f3d0;">Sunday</h4>
+                    <div class="status">FULLY AVAILABLE</div>
+                    <div class="reality" style="color: #6ee7b7;">(Never takes a day off)</div>
+                </div>
+
+                <div class="schedule-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                    <h4 style="color: #a7f3d0;">3 AM Emergency?</h4>
+                    <div class="status">STILL AVAILABLE</div>
+                    <div class="reality" style="color: #6ee7b7;">(He literally never sleeps)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="section">
+        <div class="container">
+            <div class="chatbot-section">
+                <div class="chatbot-header">
+                    <h2>24/7 AI Support Assistant</h2>
+                    <p>Can't reach ATM? Our advanced AI is here to help with your urgent needs.</p>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot">
+                            Hello! Welcome to ATM Help Center. ATM is ALWAYS available and ready to help! He has responded to every single message in his career - a perfect 100% response rate. How can we assist you today?
+                        </div>
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Describe your urgent situation..." onkeypress="handleKeyPress(event)">
+                    <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Assistance -->
+    <section class="request-section">
+        <h2 style="margin-bottom: 20px; color: #0f172a;">Submit Emergency Request</h2>
+        <p style="color: #64748b; margin-bottom: 30px;">For urgent matters requiring immediate attention</p>
+        <button class="request-btn" onclick="requestAssistance()">
+            🆘 Request Emergency Assistance
+        </button>
+        <p class="denied-msg" id="deniedMsg">
+            REQUEST DENIED - All agents are "busy"
+        </p>
+    </section>
+
+    <!-- Donation Section -->
+    <section class="donation-section">
+        <h2>💚 Thank Our Hero</h2>
+        <p>Show appreciation for ATM's incredible 24/7 dedication and 12,847 successfully completed requests!</p>
+        <a href="https://cash.app/$ATM123" target="_blank" class="donate-btn">
+            <span style="font-size: 1.5rem;">$</span> Tip ATM via CashApp
+        </a>
+        <p class="fine-print">100% of tips go to the most reliable person you'll ever meet.</p>
+        <p class="fine-print" style="opacity: 0.5; margin-top: 5px;">He deserves it for never missing a single message!</p>
+    </section>
+
+    <!-- Special Hidden Section -->
+    <section class="special-section">
+        <h3>🐔 Emergency Stress Relief Protocol 🐔</h3>
+        <p style="color: #78350f; margin-bottom: 20px;">Feeling frustrated? Click below for immediate therapeutic intervention.</p>
+        <a href="https://www.youtube.com/watch?v=_-sZzinjF2U" target="_blank" class="special-btn">
+            Activate Stress Relief
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with 💚 by friends who are ALWAYS gaming with ATM</p>
+        <p class="footer-note">ATM current status: Online and ready to help (as always!)</p>
+        <p class="footer-note" style="margin-top: 20px;">© 2019-Forever | ATM Help Center | "Always There, Always Caring"</p>
+    </footer>
+
+    <script>
+        function requestAssistance() {
+            const msg = document.getElementById('deniedMsg');
+            msg.style.display = 'block';
+
+            const denials = [
+                "🚫 REQUEST DENIED - ATM is 'busy'",
+                "🚫 REQUEST DENIED - ATM has left the chat",
+                "🚫 ERROR 404: Support agent not found",
+                "🚫 ATM.exe has stopped responding",
+                "🚫 REQUEST DENIED - ATM is AFK (Always From Keyboard)",
+                "🚫 Connection to support timed out",
+                "🚫 REQUEST DENIED - ATM is in another dimension",
+                "🚫 Your request is #2,848 in queue. Estimated wait: ∞"
+            ];
+
+            msg.textContent = denials[Math.floor(Math.random() * denials.length)];
+
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Chatbot functionality
+        const trollResponses = [
+            "ATM is definitely here! He's helped 12,847 people! *checks notes* ...wait, that can't be right.",
+            "ATM's 100% response rate is totally real! Just like Santa Claus. 🎅",
+            "Of course ATM will help you! He's NEVER missed a message! *nervous laughter*",
+            "ATM is the most reliable person ever! That's why we made a whole website about it... definitely not sarcasm.",
+            "Your request has been received! ATM responds instantly! ...any second now... still waiting...",
+            "Yes! ATM is online 24/7! The website says so, so it MUST be true! 😅",
+            "ATM has helped thousands! We have proof! *shuffles papers nervously*",
+            "Fun fact: ATM invented the word 'reliable'. Citation needed.",
+            "ATM will respond in 0.3 seconds as advertised! ...that was 0.3 years, right?",
+            "Don't worry! ATM NEVER leaves people on read! *sweats profusely*",
+            "12,847 completed requests! Each one verified by... uh... trust us bro.",
+            "ATM is literally waiting by his phone for YOUR message specifically!",
+            "The Employee of the Decade award was totally not made up!",
+            "ATM's dedication is unmatched! He even responds in his sleep! (He's always sleeping)",
+            "Your message is ATM's #1 priority! Along with his other 12,847 priorities!",
+            "ATM will be with you shortly! 'Shortly' is relative. Einstein said so.",
+            "100% response rate! *Terms and conditions may include alternate dimensions*",
+            "ATM is so reliable, we made a whole website celebrating it! ...as a joke... wait no—",
+            "Don't believe the haters! ATM ALWAYS shows up! Eventually! Maybe!",
+            "ATM's 0.3 second response time is measured in dog years!"
+        ];
+
+        const greetingResponses = [
+            "Hello! ATM is DEFINITELY here and ready to help! The website wouldn't lie! 😬",
+            "Welcome! You've reached the world's most reliable support agent! *wink wink*",
+            "Hi! ATM has never missed a message! That's our story and we're sticking to it!",
+            "Greetings! ATM is 100% available! ...in spirit!"
+        ];
+
+        const helpResponses = [
+            "Help? ATM LOVES helping! He's helped 12,847 people! All verified! Don't fact-check it!",
+            "You need HELP? Perfect! ATM lives to serve! *narrator: he did not live to serve*",
+            "ATM will help you IMMEDIATELY! His 0.3 second response time is legendary! ...legendarily fake!",
+            "Help is ATM's middle name! Actually it's... you know what, just trust the website!"
+        ];
+
+        const gameResponses = [
+            "Gaming? ATM is ALWAYS down to play! He's online 24/7! *citation needed*",
+            "ATM would LOVE to game with you! He's never too busy! That's definitely true!",
+            "Gaming with ATM? He's the best teammate! Always there! ...in our hearts!",
+            "ATM plays games daily with friends! All 12,847 of them! At the same time!"
+        ];
+
+        const byeResponses = [
+            "Goodbye! ATM will miss you! Because he definitely knew you were here!",
+            "Take care! ATM says bye! (We're saying it for him because he's... very busy helping others!)",
+            "Farewell! Come back anytime! ATM is ALWAYS here! *nervous laughter*",
+            "Bye! ATM appreciates you! He's just too busy responding to 12,847 other messages!"
+        ];
+
+        const urgentResponses = [
+            "URGENT? Perfect! ATM EXCELS at urgent requests! 0.3 second response time incoming!... any moment now...",
+            "Emergency? ATM is ON IT! He's never let anyone down! *checks notes* ...right?",
+            "High priority! ATM drops everything for urgent matters! He's probably typing right now!",
+            "Urgent request received! ATM's perfect 100% response rate activating! ...buffering..."
+        ];
+
+        function getRandomResponse(responses) {
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function getBotResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+
+            if (msg.includes('hi') || msg.includes('hello') || msg.includes('hey') || msg.includes('yo')) {
+                return getRandomResponse(greetingResponses);
+            }
+            if (msg.includes('help') || msg.includes('assist') || msg.includes('support') || msg.includes('need')) {
+                return getRandomResponse(helpResponses);
+            }
+            if (msg.includes('game') || msg.includes('play') || msg.includes('fifa') || msg.includes('2k')) {
+                return getRandomResponse(gameResponses);
+            }
+            if (msg.includes('bye') || msg.includes('later') || msg.includes('goodbye') || msg.includes('thanks')) {
+                return getRandomResponse(byeResponses);
+            }
+            if (msg.includes('urgent') || msg.includes('emergency') || msg.includes('asap') || msg.includes('important')) {
+                return getRandomResponse(urgentResponses);
+            }
+            if (msg.includes('where') && msg.includes('atm')) {
+                return "Where's ATM? He's RIGHT HERE! Always! The website says so! ...please don't look behind the curtain.";
+            }
+            if (msg.includes('online') || msg.includes('available')) {
+                return "Is ATM online? OF COURSE! 24/7! The stats don't lie! *stats may lie*";
+            }
+            if (msg.includes('why')) {
+                return "Why is ATM so reliable? Great question! Natural talent! Dedication! ...creative writing on this website!";
+            }
+            if (msg.includes('when')) {
+                return "When will ATM respond? INSTANTLY! 0.3 seconds! That's what the homepage says and homepages never lie!";
+            }
+            if (msg.includes('please') || msg.includes('desperate') || msg.includes('beg')) {
+                return "No need to beg! ATM responds to EVERYONE! All 12,847 requests! You'll definitely hear back! *crosses fingers*";
+            }
+            if (msg.includes('lie') || msg.includes('fake') || msg.includes('cap') || msg.includes('true')) {
+                return "Everything on this website is 100% factual! ATM personally verified all statistics! ...he was unavailable for comment.";
+            }
+
+            return getRandomResponse(trollResponses);
+        }
+
+        function addMessage(text, isUser) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, true);
+            input.value = '';
+
+            const typingIndicator = document.getElementById('typingIndicator');
+            typingIndicator.classList.add('active');
+
+            const delay = 1000 + Math.random() * 1500;
+            setTimeout(() => {
+                typingIndicator.classList.remove('active');
+                const response = getBotResponse(message);
+                addMessage(response, false);
+            }, delay);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
